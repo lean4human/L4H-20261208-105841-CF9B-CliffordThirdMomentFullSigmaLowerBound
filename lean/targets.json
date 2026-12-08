@@ -24,6 +24,30 @@
           "value": "定理 5 的式（154）用到完整聚合量的平方来计算 Clifford 轨道的归一化三阶标架势。"
         }
       },
+      "review": {
+        "boundary_cases": "The d = 3 case is established in the source, and the weaker Eq. (143) supplies the lower bound at n = 1. The formalized counterexample at d = 5, n = 2 lies in the stated range.",
+        "correspondence": {
+          "conclusion": "The real finite sum over the full collection Σ(d) is at least six.",
+          "correspondence": "ZMod and Submodule give the finite-field subspaces. Coordinate products give the regrouped operator and third density power. Matrix.trace and a finite sum give κ(Ψ,Σ(d)). Lemma 20 supplies the real-valuedness used by ComplexOrder.",
+          "definitions": "Sec. III.A.1 defines the subspaces and Eq. (36) defines the operator. Eqs. (135) and (138) define the trace coefficient and its ordinary finite sum.",
+          "hypotheses": "The local dimension is an odd prime, n is a positive number of qudits, and the pure state has norm one.",
+          "reviewer": "site-review-iWIk-xzPET1GYbAIsl4Czr6tK5Kjn760BHQRLuBzn9Q",
+          "scope": "Equation (141) identifies the nonsymmetric lower bound as an equivalent form. The pointwise and stochastic orthogonal graph lower bounds have their respective quantifiers and collections.",
+          "source_statement": "Zhu, Mao and Yi, arXiv:2410.13575v1, Sec. VII.A, Conjecture 2, Eq. (147), printed p. 30, https://arxiv.org/html/2410.13575v1#S7.E147. The full aggregate κ(Ψ,Σ(d)) has conjectured lower bound 6."
+        },
+        "dependencies": "Lean 4.35.0 and the registered Mathlib revision compiled the frozen target and the complete disproof with the fixed TrureTuring imports. The disproof axiom closure is propext, Classical.choice, and Quot.sound.",
+        "domains": "Odd prime local dimension, positive number of qudits, all normalized pure states, and the full stochastic Lagrangian collection over the prime field at tensor order three.",
+        "evidence": {
+          "audit_sha256": "cb963efe06aa7762e736420244e60f0942aebbb60e9f9655e30c4bc2f4880de3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0096a35a92f330cd572c6ec517bff79895b79b97f82c1b7d3c13ed454c0c64c7"
+        },
+        "nonvacuity": "There are computational-basis unit states and every admitted Σ(d) contains the diagonal subspace.",
+        "preparer": "site-publication-377feedd77827307eccc4dc32c359761eab7ce87",
+        "reviewer": "site-review-iWIk-xzPET1GYbAIsl4Czr6tK5Kjn760BHQRLuBzn9Q",
+        "source_sha256": "0e32d9839d12bd63e941324aeb8668a456a496263bb42193461f77d2c0614e14",
+        "target_digest": "5e9c197a18d90d9c45779055618d57c534abf48a464b932568155422789ba5d5"
+      },
       "source": {
         "authors": [
           "Huangjun Zhu",
@@ -36,7 +60,7 @@
         "revision": "377feedd77827307eccc4dc32c359761eab7ce87",
         "sha256": "0e32d9839d12bd63e941324aeb8668a456a496263bb42193461f77d2c0614e14"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5e9c197a18d90d9c45779055618d57c534abf48a464b932568155422789ba5d5"
     }
   }

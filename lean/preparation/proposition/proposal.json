@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d$ be an odd prime, $n$ a positive integer and $|\\Psi\\rangle$ any unit vector in $(\\mathbb{C}^d)^{\\otimes n}$.",
+      "id": "prime-dimension-and-normalized-state",
+      "lean_fragment": "∀ (d : ℕ) [Fact d.Prime], d ≠ 2 →\n    ∀ (n : ℕ), 0 < n → ∀ (Psi : (Fin n → ZMod d) → ℂ), ∑ x, ‖Psi x‖ ^ 2 = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\Sigma(d)$ comprises all three-dimensional linear subspaces $T$ of $\\mathbb{F}_d^3\\times\\mathbb{F}_d^3$ that contain $(\\mathbf{1},\\mathbf{1})$ and satisfy $x\\cdot x-y\\cdot y=0$ for every $(x,y)\\in T$",
+      "id": "entire-stochastic-lagrangian-collection",
+      "lean_fragment": "(∀ p ∈ T, ∑ k, p.1 k * p.1 k - ∑ k, p.2 k * p.2 k = 0) ∧\n    Module.finrank (ZMod d) T = 3 ∧ (fun _ => 1, fun _ => 1) ∈ T",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "put $r(T)=\\sum_{(x,y)\\in T}|x\\rangle\\langle y|$ and $R(T)=r(T)^{\\otimes n}$, grouping the factors into three copies of the $n$-qudit system.",
+      "id": "regrouped-operator",
+      "lean_fragment": "exact fun X Y => ∏ j, if ((fun k => X k j), (fun k => Y k j)) ∈ T then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{tr}\\!\\left[R(T)(|\\Psi\\rangle\\langle\\Psi|)^{\\otimes 3}\\right]",
+      "id": "trace-expectation",
+      "lean_fragment": "fun X Y => ∏ k, Psi (X k) * star (Psi (Y k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "6\\le \\kappa(\\Psi,\\Sigma(d))",
+      "id": "full-aggregate-and-lower-bound",
+      "lean_fragment": "(6 : ℂ) ≤ ZhuMaoYiSigma.kappaSigma d n Psi",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-377feedd77827307eccc4dc32c359761eab7ce87",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the lower bound of six on the full stochastic Lagrangian collection in Conjecture 2. Proposition 4 and Eq. (141) make this equivalent to nonnegativity of the nonsymmetric sum.",
+      "credit": "Huangjun Zhu, Chengsi Mao and Changhao Yi proposed the bound in 2024. The TrureTuring team formalized a two-qudit counterexample at prime dimension five.",
+      "motivation": "The full sum of the trace expectations appears in the normalized third frame potential of a Clifford orbit in Theorem 5, Eq. (154).",
+      "statement": "Let $d$ be an odd prime, $n$ a positive integer and $|\\Psi\\rangle$ any unit vector in $(\\mathbb{C}^d)^{\\otimes n}$. Does the lower bound in Conjecture 2 hold for the sum over the entire collection $\\Sigma(d)$?\n$$\n  6\\le \\kappa(\\Psi,\\Sigma(d))\n  :=\\sum_{T\\in\\Sigma(d)}\\operatorname{tr}\\!\\left[R(T)(|\\Psi\\rangle\\langle\\Psi|)^{\\otimes 3}\\right].\n$$",
+      "title": "Zhu, Mao and Yi’s Conjecture 2 on the full Clifford third-moment aggregate"
+    },
+    "zh": {
+      "contribution": "Lean 目标表达猜想 2 对完整随机拉格朗日子空间集合给出的下界 6。命题 4 和式（141）表明，这与非对称集合上的求和非负等价。",
+      "credit": "Huangjun Zhu、Chengsi Mao 和 Changhao Yi 于 2024 年提出该下界。TrureTuring 团队形式化了素数维数 5 下的双量子单元反例。",
+      "motivation": "定理 5 的式（154）用完整集合上的迹期望之和计算 Clifford 轨道的归一化三阶标架势。",
+      "statement": "设 $d$ 为奇素数，$n$ 为正整数，$|\\Psi\\rangle$ 为 $(\\mathbb{C}^d)^{\\otimes n}$ 中任意单位向量。猜想 2 对完整集合 $\\Sigma(d)$ 的求和给出的下界是否成立？\n$$\n  6\\le \\kappa(\\Psi,\\Sigma(d))\n  :=\\sum_{T\\in\\Sigma(d)}\\operatorname{tr}\\!\\left[R(T)(|\\Psi\\rangle\\langle\\Psi|)^{\\otimes 3}\\right].\n$$",
+      "title": "完整 Clifford 三阶矩聚合量的下界（Zhu、Mao 和 Yi 猜想 2）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-105841-CF9B-CliffordThirdMomentFullSigmaLowerBound",
+  "review_scope": {
+    "boundary_cases": "The d = 3 case is established in the source, and the weaker Eq. (143) supplies the lower bound at n = 1. The formalized counterexample at d = 5, n = 2 lies in the stated range.",
+    "correspondence": {
+      "conclusion": "The real finite sum over the full collection Σ(d) is at least six.",
+      "correspondence": "ZMod and Submodule give the finite-field subspaces. Coordinate products give the regrouped operator and third density power. Matrix.trace and a finite sum give κ(Ψ,Σ(d)). Lemma 20 supplies the real-valuedness used by ComplexOrder.",
+      "definitions": "Sec. III.A.1 defines the subspaces and Eq. (36) defines the operator. Eqs. (135) and (138) define the trace coefficient and its ordinary finite sum.",
+      "hypotheses": "The local dimension is an odd prime, n is a positive number of qudits, and the pure state has norm one.",
+      "reviewer": "site-review-iWIk-xzPET1GYbAIsl4Czr6tK5Kjn760BHQRLuBzn9Q",
+      "scope": "Equation (141) identifies the nonsymmetric lower bound as an equivalent form. The pointwise and stochastic orthogonal graph lower bounds have their respective quantifiers and collections.",
+      "source_statement": "Zhu, Mao and Yi, arXiv:2410.13575v1, Sec. VII.A, Conjecture 2, Eq. (147), printed p. 30, https://arxiv.org/html/2410.13575v1#S7.E147. The full aggregate κ(Ψ,Σ(d)) has conjectured lower bound 6."
+    },
+    "dependencies": "Lean 4.35.0 and the registered Mathlib revision compiled the frozen target and the complete disproof with the fixed TrureTuring imports. The disproof axiom closure is propext, Classical.choice, and Quot.sound.",
+    "domains": "Odd prime local dimension, positive number of qudits, all normalized pure states, and the full stochastic Lagrangian collection over the prime field at tensor order three.",
+    "nonvacuity": "There are computational-basis unit states and every admitted Σ(d) contains the diagonal subspace.",
+    "preparer": "site-publication-377feedd77827307eccc4dc32c359761eab7ce87",
+    "reviewer": "site-review-iWIk-xzPET1GYbAIsl4Czr6tK5Kjn760BHQRLuBzn9Q",
+    "source_sha256": "0e32d9839d12bd63e941324aeb8668a456a496263bb42193461f77d2c0614e14",
+    "target_digest": "5e9c197a18d90d9c45779055618d57c534abf48a464b932568155422789ba5d5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Huangjun Zhu",
+      "Chengsi Mao",
+      "Changhao Yi"
+    ],
+    "locator": "§VII.1 (PDF §VII.A), Conjecture 2, Eq. (147), full Σ(d) aggregate lower bound, printed p. 30.",
+    "path": "README.md",
+    "prior_credit": "Zhu, Mao and Yi proposed the bound in Eq. (147), proved the weaker general bound in Lemma 20, Eq. (143), and established the conjecture for d = 3. The TrureTuring team certified a normalized two-qudit state in prime dimension 5 with full aggregate 140241723/24017978 < 6.",
+    "revision": "377feedd77827307eccc4dc32c359761eab7ce87",
+    "sha256": "0e32d9839d12bd63e941324aeb8668a456a496263bb42193461f77d2c0614e14"
+  },
+  "source_digest": "0e32d9839d12bd63e941324aeb8668a456a496263bb42193461f77d2c0614e14",
+  "sources": {
+    "README.md": {
+      "sha256": "0e32d9839d12bd63e941324aeb8668a456a496263bb42193461f77d2c0614e14"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped ComplexOrder\n\n/-- The three stochastic Lagrangian conditions in Sec. III A 1 at tensor order three. -/\ndef ZhuMaoYiSigma.IsStochasticLagrangian (d : ℕ)\n    (T : Submodule (ZMod d) ((Fin 3 → ZMod d) × (Fin 3 → ZMod d))) : Prop :=\n  (∀ p ∈ T, ∑ k, p.1 k * p.1 k - ∑ k, p.2 k * p.2 k = 0) ∧\n    Module.finrank (ZMod d) T = 3 ∧ (fun _ => 1, fun _ => 1) ∈ T\n\n/-- The entire collection Σ(d). -/\nnoncomputable def ZhuMaoYiSigma.subspaces (d : ℕ) [NeZero d] :\n    Finset (Submodule (ZMod d) ((Fin 3 → ZMod d) × (Fin 3 → ZMod d))) :=\n  (Set.toFinite {T | ZhuMaoYiSigma.IsStochasticLagrangian d T}).toFinset\n\n/-- The matrix of r(T) raised to the n-fold tensor power, with three copies of the qudit system. -/\nnoncomputable def ZhuMaoYiSigma.R (d n : ℕ)\n    (T : Submodule (ZMod d) ((Fin 3 → ZMod d) × (Fin 3 → ZMod d))) :\n    Matrix (Fin 3 → Fin n → ZMod d) (Fin 3 → Fin n → ZMod d) ℂ := by\n  classical\n  exact fun X Y => ∏ j, if ((fun k => X k j), (fun k => Y k j)) ∈ T then 1 else 0\n\n/-- The third tensor power of the density matrix of the pure state Ψ. -/\ndef ZhuMaoYiSigma.stateCube {d n : ℕ} (Psi : (Fin n → ZMod d) → ℂ) :\n    Matrix (Fin 3 → Fin n → ZMod d) (Fin 3 → Fin n → ZMod d) ℂ :=\n  fun X Y => ∏ k, Psi (X k) * star (Psi (Y k))\n\n/-- The trace expectation in Eq. (135). -/\nnoncomputable def ZhuMaoYiSigma.kappa (d n : ℕ) [NeZero d] (Psi : (Fin n → ZMod d) → ℂ)\n    (T : Submodule (ZMod d) ((Fin 3 → ZMod d) × (Fin 3 → ZMod d))) : ℂ :=\n  (ZhuMaoYiSigma.R d n T * ZhuMaoYiSigma.stateCube Psi).trace\n\n/-- Eq. (138) at j = 1, summed over the entire collection Σ(d). -/\nnoncomputable def ZhuMaoYiSigma.kappaSigma (d n : ℕ) [NeZero d]\n    (Psi : (Fin n → ZMod d) → ℂ) : ℂ := by\n  classical\n  exact ∑ T ∈ ZhuMaoYiSigma.subspaces d, ZhuMaoYiSigma.kappa d n Psi T\n\n/-- Zhu, Mao and Yi, arXiv:2410.13575v1, Conjecture 2, Eq. (147), full aggregate lower bound. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) [Fact d.Prime], d ≠ 2 →\n    ∀ (n : ℕ), 0 < n → ∀ (Psi : (Fin n → ZMod d) → ℂ), ∑ x, ‖Psi x‖ ^ 2 = 1 →\n      (6 : ℂ) ≤ ZhuMaoYiSigma.kappaSigma d n Psi\n",
+    "state": "preparing",
+    "target_digest": "5e9c197a18d90d9c45779055618d57c534abf48a464b932568155422789ba5d5"
+  },
+  "target_id": "proposition"
+}

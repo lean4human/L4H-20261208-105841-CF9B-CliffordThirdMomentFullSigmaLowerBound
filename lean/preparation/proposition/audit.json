@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The range includes d = 3 and n = 1. The paper proves the d = 3 case and its Eq. (143) reaches at least 6 for n = 1.",
+      "clause": "prime-dimension-and-normalized-state",
+      "conclusion": "The bound applies to every state meeting these domain conditions.",
+      "definitions": "Functions Fin n → ZMod d label the computational basis of the n-qudit space, and Psi gives the complex coordinate at each basis index.",
+      "dependencies": "ZMod d is the prime field at the admitted dimensions. The finite basis and complex norms are from Mathlib.",
+      "hypotheses": "Fact d.Prime and d ≠ 2 give precisely the odd primes. The norm-one condition is the sum of squared coordinate norms.",
+      "nonvacuity": "A single computational-basis vector is a unit vector for every d and n in range.",
+      "quantifiers": "Every odd prime d, every positive number n of qudits, and every unit state.",
+      "scope_and_credit": "The paper's Sec. VII.A, Conjecture 2, states the odd-prime pure-state domain. The number of qudits is made explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equation (69) gives two defect subspaces at d = 3, four when d ≡ 1 modulo 3, and zero when d ≡ 2 modulo 3. The comprehended set handles all three cases.",
+      "clause": "entire-stochastic-lagrangian-collection",
+      "conclusion": "Taking the finite set of all subspaces satisfying the three conjuncts gives exactly Σ(d).",
+      "definitions": "Submodule over ZMod d represents a linear subspace. The three conjuncts are the vanishing quadratic form, dimension three, and inclusion of the all-ones vector.",
+      "dependencies": "Module.finrank gives the field dimension. Set.toFinite and toFinset include each qualifying submodule once.",
+      "hypotheses": "The finite ambient field has odd prime order and tensor order is three.",
+      "nonvacuity": "The diagonal subspace meets all three conditions.",
+      "quantifiers": "The quadratic identity holds for all vectors in each included subspace. The aggregate ranges over every included subspace.",
+      "scope_and_credit": "This specializes the definition in Sec. III.A.1, p. 13, using Σ(d) = Σ₃,₃(d) on p. 8 and the partition in Sec. IV.C.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the product is the single indicator of membership in T.",
+      "clause": "regrouped-operator",
+      "conclusion": "The product of these entries is the matrix of the tensor power r(T)^{⊗n} in the regrouped basis.",
+      "definitions": "The matrix unit |x⟩⟨y| contributes to row x and column y. At position j the three row and three column coordinates are extracted after regrouping.",
+      "dependencies": "Finite products use the n-position index Fin n. Matrix scalars are complex.",
+      "hypotheses": "Each T is a set of pairs of three-component field vectors. Within r(T) a matrix unit is counted once.",
+      "nonvacuity": "For X and Y both zero the entry is one, since every subspace contains zero.",
+      "quantifiers": "For every pair of row and column indices, the product runs over all n qudit positions.",
+      "scope_and_credit": "Zhu, Mao and Yi give both the operator and its change in factor grouping in Sec. III.A.1, Eq. (36).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The six permutation graphs have trace expectation one by Proposition 4.",
+      "clause": "trace-expectation",
+      "conclusion": "This is the trace expectation κ(Ψ,T) of Eq. (135). Lemma 20 proves its real-valuedness for every admitted T.",
+      "definitions": "The k-th factor is the row amplitude times the conjugate column amplitude. The Lean kappa definition traces the matrix product R times stateCube.",
+      "dependencies": "Complex star is conjugation, and Matrix.trace sums the diagonal of the finite matrix product.",
+      "hypotheses": "The state is pure and unit-normalized. The trace argument has a square finite complex matrix.",
+      "nonvacuity": "In particular, the identity permutation graph gives one for each unit state.",
+      "quantifiers": "For each admitted state and each T in Σ(d), the density matrix uses three state copies.",
+      "scope_and_credit": "See Eq. (135), Proposition 4, and Lemma 20 of the fixed preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The independent check produces a normalized state with d = 5 and n = 2 and full sum 140241723/24017978 < 6.",
+      "clause": "full-aggregate-and-lower-bound",
+      "conclusion": "The sum in Eq. (138) at j = 1 is at least 6, exactly the full-collection lower bound in Eq. (147).",
+      "definitions": "kappaSigma is the ordinary finite sum of the trace expectations. ComplexOrder compares the real parts and requires equal imaginary parts.",
+      "dependencies": "Proposition 4 and Eq. (141) identify the nonsymmetric lower bound as an equivalent formulation. The formal counterexample reuses the classification at d = 5 and the exact normalized-state evaluation.",
+      "hypotheses": "The terms have zero imaginary part by Lemma 20, so the complex comparison agrees with the printed real comparison.",
+      "nonvacuity": "The lower bound compares an actual real finite aggregate of a nonempty collection for every admissible state.",
+      "quantifiers": "For each odd prime, positive n and normalized pure state in the outer domain, sum over the entire Σ(d).",
+      "scope_and_credit": "Zhu, Mao and Yi proposed the bound in arXiv:2410.13575v1 (2024), p. 30. The TrureTuring team supplied the counterexample at commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0096a35a92f330cd572c6ec517bff79895b79b97f82c1b7d3c13ed454c0c64c7",
+  "repository": "lean4human/L4H-20261208-105841-CF9B-CliffordThirdMomentFullSigmaLowerBound",
+  "reviewer_operation": "site-review-iWIk-xzPET1GYbAIsl4Czr6tK5Kjn760BHQRLuBzn9Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the fixed arXiv v1 HTML and PDF, including Sec. III.A.1, Eqs. (36), (68)–(69), (135), (138)–(143), and Conjecture 2, Eq. (147). The frozen manuscript, the publication's English and Chinese statements and assumptions, and the frozen formal target express the same odd-prime, normalized pure-state domain, the full stochastic Lagrangian collection, the regrouped operator, the trace and ordinary aggregate, and the lower bound 6. Proposition 4 and Eq. (141) give exactly six from the permutation graphs, so the nonsymmetric formulation is equivalent. The original credit accompanies the 2024 preprint and the formal disproof is credited to the fixed TrureTuring development. I independently compiled the frozen target and solution and checked that the definitions agree with the fixed upstream declarations.",
+  "source_digest": "0e32d9839d12bd63e941324aeb8668a456a496263bb42193461f77d2c0614e14",
+  "target_id": "proposition"
+}
