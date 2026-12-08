@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-105841-CF9B-CliffordThirdMomentFullSigmaLowerBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $d$ be an odd prime, $n$ a positive integer and $|\\Psi\\rangle$ any unit vector in $(\\mathbb{C}^d)^{\\otimes n}$. Does the lower bound in Conjecture 2 hold for the sum over the entire collection $\\Sigma(d)$?\n$$\n  6\\le \\kappa(\\Psi,\\Sigma(d))\n  :=\\sum_{T\\in\\Sigma(d)}\\operatorname{tr}\\!\\left[R(T)(|\\Psi\\rangle\\langle\\Psi|)^{\\otimes 3}\\right].\n$$",
+          "title": "Zhu, Mao and Yi’s Conjecture 2 on the full Clifford third-moment aggregate",
+          "value": "The square of the full aggregate enters the formula for the normalized third frame potential of a Clifford orbit in Theorem 5, Eq. (154)."
+        },
+        "zh": {
+          "statement": "设 $d$ 为奇素数，$n$ 为正整数，$|\\Psi\\rangle$ 为 $(\\mathbb{C}^d)^{\\otimes n}$ 中任意单位向量。猜想 2 对完整集合 $\\Sigma(d)$ 的求和给出的下界是否成立？\n$$\n  6\\le \\kappa(\\Psi,\\Sigma(d))\n  :=\\sum_{T\\in\\Sigma(d)}\\operatorname{tr}\\!\\left[R(T)(|\\Psi\\rangle\\langle\\Psi|)^{\\otimes 3}\\right].\n$$",
+          "title": "完整 Clifford 三阶矩聚合量的下界（Zhu、Mao 和 Yi 猜想 2）",
+          "value": "定理 5 的式（154）用到完整聚合量的平方来计算 Clifford 轨道的归一化三阶标架势。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Huangjun Zhu",
+          "Chengsi Mao",
+          "Changhao Yi"
+        ],
+        "locator": "§VII.1 (PDF §VII.A), Conjecture 2, Eq. (147), full Σ(d) aggregate lower bound, printed p. 30.",
+        "path": "README.md",
+        "prior_credit": "Zhu, Mao and Yi proposed the bound in Eq. (147), proved the weaker general bound in Lemma 20, Eq. (143), and established the conjecture for d = 3. The TrureTuring team certified a normalized two-qudit state in prime dimension 5 with full aggregate 140241723/24017978 < 6.",
+        "revision": "377feedd77827307eccc4dc32c359761eab7ce87",
+        "sha256": "0e32d9839d12bd63e941324aeb8668a456a496263bb42193461f77d2c0614e14"
+      },
+      "state": "preparing",
+      "target_digest": "5e9c197a18d90d9c45779055618d57c534abf48a464b932568155422789ba5d5"
+    }
+  }
 }
